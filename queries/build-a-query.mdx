@@ -50,11 +50,31 @@ Choose **Individuals** for email-list actions and **Contacts/Households** for ho
 
 ## The kinds of filters
 
-Fields span contact info, the people in a household, contact methods (email/phone and opt-in status), addresses (down to congressional district), tags, giving, memberships, and events. Operators adapt to the field—text supports _contains_ and _starts with_; numbers and currency support _greater than_ and _between_; dates support _in the last N days_; tags support _has tag_ and _doesn't have tag_.
+Fields span contact info, the people in a household, contact methods (email/phone and opt-in status), addresses (down to congressional district), mailing addresses, organization connections, tags, giving, memberships, and events. Operators adapt to the field—text supports _contains_ and _starts with_; numbers and currency support _greater than_ and _between_; dates support _in the last N days_; tags support _has tag_ and _doesn't have tag_.
 
 <Frame caption="Choosing a field: (1) search every field, or (2) browse by category.">
   ![The field list open on a condition, with categories such as Contact Info, Address, Giving & Donations, Memberships and Events on the left and that category's fields on the right](/images/queries/query-field-list.png)
 </Frame>
+
+### Mailing addresses
+
+The **Address** fields describe a contact's physical address. The **Mailing Address** category adds:
+
+- **Mailing Street Address**, **Mailing Address Line 2**, **Mailing City**, **Mailing State**, **Mailing Zip Code**, and **Has Mailing Address**, for the separate mailing address on contacts that have one. _Is empty_, _does not equal_, and _does not contain_ also match contacts with no mailing address.
+- **Mail-to** street, line 2, city, state, and ZIP: the mailing address when the contact has one, otherwise the physical address. Show these columns when you're building a list to mail.
+
+These fields are available in Contacts/Households and Individuals results.
+
+### Organization connections
+
+The **Organizations** category finds people who are [connected to an organization](/contacts/manage-a-contact#connect-people-to-an-organization):
+
+- **Connected to an Organization** — yes or no.
+- **Connected Organization** — by the organization's name.
+- **Connection Role** — by the role chosen on the connection.
+- **Has Connected People** — in Contacts/Households results, organizations and foundations that have people connected to them.
+
+In Individuals results these describe that person. In Contacts/Households results a contact matches when anyone in it matches. The **Connected Organization** and **Connection Role** columns list the names.
 
 ### Event and membership gifts
 

@@ -15,6 +15,12 @@ Open any contact to manage everything about your relationship with them. This pa
 
 Click **Edit** at the top of the profile to update the contact's name, address, and any custom fields. When you change the address, choose one of the suggestions. Advocora looks up the county and legislative districts when you save.
 
+### Add a separate mailing address
+
+The **Physical address** is where the household lives or the organization is located. If mail should go somewhere else, such as a PO box, turn on **Mailing address is different** in the same dialog and enter the mailing street or PO box, city, state, and postal code. All four are required; the second line is optional. Turn the switch off and save to remove the mailing address.
+
+A contact has one mailing address. The county and districts always come from the physical address, never from the mailing address.
+
 ## Manage people (households)
 
 For households, the **Individuals** card lists everyone in the contact.
@@ -22,6 +28,7 @@ For households, the **Individuals** card lists everyone in the contact.
 - **Add a person** — click **+ Add** and enter their name and contact methods.
 - **Edit a person** — open a person to update their name, emails, and phones, including which are **Primary** and **Opted In**.
 - **Remove a person** — deleting a person is permanent and asks you to confirm first.
+- **Connect a person to an organization** — see [Connect people to an organization](#connect-people-to-an-organization) below.
 
 <Frame caption="The people in a household: (1) add a person, (2) edit a person, (3) the Broadcast label on the email campaigns go to.">
   ![The list of people on a household's profile, one with a primary, opted-in email that carries the Broadcast label](/images/contacts/contact-profile-people.png)
@@ -35,13 +42,32 @@ When someone has an opted-in email, one address carries a **Broadcast** label. T
 
 ## Address, county, and districts
 
-The **Contact info** section shows the mailing address and, when available, the county and congressional/state house/state senate districts. If the address has been geocoded, you can open a map to see the district boundaries.
+The **Contact info** section shows the address and, when available, the county and congressional/state house/state senate districts. If the address has been geocoded, you can open a map to see the district boundaries.
+
+When the contact has a separate mailing address, the section shows both, labeled **Physical address** and **Mailing address**. The map and the districts belong to the physical address.
 
 <Note>
 District information can be turned off for an organization that doesn't work with districts. When it's off, **Contact info** shows the address and county only, and the address doesn't open the district map. Choose **Support** in your avatar menu to ask for it to be turned on or off.
 </Note>
 
 District lines change after a redistricting. Advocora can refresh the stored districts for a whole state, so a contact's districts, and the queries, segments, and reports that use them, can change without anyone editing the contact. On the map, the congressional boundary names the Congress it belongs to, such as **120th Congress**. For a time the map can show a newer boundary than the district saved on the contact.
+
+## Connect people to an organization
+
+Someone can belong to an organization or foundation in your records while keeping their own household. A church's staff member who also gives as a household is one example. Connecting them leaves the person, their gifts, and their address in their own contact. You need permission to edit contacts.
+
+From the person:
+
+1. Open the contact the person belongs to and edit the person in the **Individuals** card.
+2. Under **Organizations**, search for the organization or foundation and select it.
+3. Optionally choose a role. Roles are your [collections](/data-management/lookup-tables), such as Staff or Board.
+4. Click **Save Changes**.
+
+From the organization: open the organization or foundation, find the **Connected people** card, click **Connect a person**, and search by name or email. You can set each person's role or click **Remove** there too.
+
+Choosing a role also adds the person to that collection, so your existing collection filters and bulk actions include them. Removing a connection doesn't take the person out of the collection.
+
+You can connect a person to more than one organization. You can't connect a person to a household or to their own contact. A person's connected organizations, with their roles, also appear when you open that person's details.
 
 ## Custom fields
 
