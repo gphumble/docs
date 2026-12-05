@@ -1,11 +1,11 @@
 ---
 title: "Email templates"
-description: "Build reusable email designs with the drag-and-drop editor—for newsletters and for automatic transactional emails like receipts."
+description: "Build reusable email designs with the drag-and-drop editor or paste HTML from another tool—for newsletters and for automatic transactional emails like receipts."
 sidebarTitle: "Templates"
 icon: "palette"
 ---
 
-**Templates** are reusable email designs. Build one once with the drag-and-drop editor and use it across many campaigns—or wire it up to send automatically.
+**Templates** are reusable email designs. Build one once with the drag-and-drop editor, or paste in code designed elsewhere, and use it across many campaigns—or wire it up to send automatically.
 
 ## Create a template
 
@@ -60,7 +60,7 @@ Templates appear as cards showing a preview, status badge, and category. From ea
 </Frame>
 
 <Note>
-  Templates start as **Draft** and become **Published** once saved from the builder. Published templates are the ones you can pick in the campaign wizard. A template cannot be published without an **Unsubscribe** block, unless it is a transactional template such as a receipt or reminder. If you try, a message at the top of the builder tells you to add the block. The same applies if you remove the block from a template that is already published.
+  Templates start as **Draft** and become **Published** once saved from the builder. Published templates are the ones you can pick in the campaign wizard. A template cannot be published without an **Unsubscribe** block, unless it is a transactional template such as a receipt or reminder. If you try, a message at the top of the builder tells you to add the block. The same applies if you remove the block from a template that is already published. For a pasted-code template, select **Add unsubscribe links** above the code and save instead.
 </Note>
 
 <Tip>
@@ -79,6 +79,49 @@ Templates appear as cards showing a preview, status badge, and category. From ea
 <Frame caption="The builder: (1) the Unsubscribe block in the Blocks list, (2) Save, (3) Preview, (4) desktop, tablet and mobile views.">
   ![The email builder with content and layout blocks on the left, an empty canvas in the middle and the Properties panel on the right](/images/email/template-builder.png)
 </Frame>
+
+## Paste HTML from another design tool
+
+If the email was designed somewhere else, you can bring it in as code instead of building it from blocks. Advocora accepts **HTML** or **MJML**.
+
+<Steps>
+  <Step title="Choose Paste HTML">
+    On **Marketing → Email Templates**, select **Paste HTML**, name the template and continue. In a campaign, choose the **Paste HTML** card on the **Design Email** step. In an open builder, **Paste HTML** in the toolbar replaces the blocks with code after you confirm.
+  </Step>
+  <Step title="Paste the code">
+    The code goes on the left and the email shows on the right as you type. Use the desktop, tablet and mobile buttons to check each size. Use **Merge tags** to insert a tag where your cursor is.
+  </Step>
+  <Step title="Work through Before you send">
+    The **Before you send** panel above the code counts what is left to fix. You can collapse it.
+    - **No unsubscribe link** — select **Add unsubscribe links** to put the standard unsubscribe line at the bottom of the email.
+    - **Merge tags to match** — other tools write their own placeholders, such as `{{company_address}}` or `*|FNAME|*`, and Advocora does not fill those in, so readers would see them as written. Each one is listed with a list of Advocora merge tags, and a likely match is already chosen where there is one. Check the choice, change it if needed, and select **Replace**. **Replace all** applies every chosen tag at once.
+    - **MJML problems** — the first few errors from the MJML, with line numbers where known.
+    - **Images that need a file** — see below.
+  </Step>
+  <Step title="Save">
+    Saving copies the email's images into your [Media Library](/email/media-library) and points the email at the copies. The toolbar says how many were copied.
+  </Step>
+</Steps>
+
+### Images
+
+When you save, every image on another website or embedded in the code is copied to your Media Library, so the email no longer depends on the other tool keeping it online. Up to 60 images are copied per email.
+
+If the design came with a folder of image files, select **Upload images** and choose all of the files together. Each file is matched to an image in the code by its file name, uploaded and placed. A note tells you which images still have no file and which files matched nothing.
+
+An image that cannot be copied is listed with the reason and a **Choose…** button, which opens the Media Library so you can upload or pick the right picture. Common reasons:
+
+| Message | What it means |
+| --- | --- |
+| This is a file path, not a web address | The image was only on the designer's computer. Upload it with **Choose…**. |
+| The site answered with an error | The other site refused or the address no longer works. Upload it with **Choose…**. |
+| SVG images do not show in most email programs | Save the picture as PNG or JPEG and upload it with **Choose…**. |
+
+The email still saves when an image is listed, so you can fix images one at a time.
+
+<Note>
+  A pasted email is code or blocks, never both. **Use blocks instead** removes the code and opens an empty canvas. Pasted code is not saved automatically: select **Save** before you leave the page, publish, or continue to the next campaign step. Scripts and embedded frames are removed when you save, since email programs never run them. A pasted template, and any duplicate of it, reopens in the code editor.
+</Note>
 
 ## Troubleshooting
 
