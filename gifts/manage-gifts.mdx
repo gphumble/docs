@@ -13,18 +13,20 @@ The actions on the right of each gift row depend on your role. Here's what each 
 
 ## Edit a gift
 
-Choose the **pencil** icon to change a gift's amount, date, method, designation, account, or check number. Save when you're done.
+Choose the **pencil** icon to change a gift's amount, date, method, designation, account, or check number. **Designation** and **Account** are required; if either is empty, the **Edit Gift** dialog asks you to select one before it saves. Save when you're done.
+
+On a partly refunded gift, the **Edit Gift** dialog shows a **Partially refunded** note, and the amount you edit is the amount your organization kept.
 
 ## Refund a gift
 
-A **Refund** link appears only on card gifts that were charged through Stripe and haven't already been refunded.
+A **Refund** link appears only if your role can issue refunds, and only on card gifts that were charged through Stripe and haven't already been fully refunded.
 
 <Steps>
   <Step title="Open the refund dialog">
-    Choose **Refund** on the gift row (or **Refund this gift** when editing). The **Refund donation** dialog opens.
+    Choose **Refund** on the gift row. The **Refund donation** dialog opens.
   </Step>
   <Step title="Choose full or partial">
-    Pick **Full refund** for the whole amount, or **Partial refund** and enter a smaller amount (it can't exceed the original gift).
+    Pick **Full refund** for the whole amount, or **Partial refund** and enter a smaller amount (it can't exceed the original gift). If the gift was already partly refunded, the dialog says how much has been returned, the first option reads **Refund the rest**, and a partial amount can't exceed what is left on the gift.
   </Step>
   <Step title="Pick a reason">
     Choose **Requested by donor**, **Duplicate charge**, **Fraudulent**, or **Other**.
@@ -37,6 +39,13 @@ A **Refund** link appears only on card gifts that were charged through Stripe an
 <Frame caption="The Refund donation dialog: (1) Full refund or Partial refund, with the amount for a partial one, (2) the reason, (3) Issue refund.">
   ![The lower part of the Refund donation dialog with Partial refund chosen, an amount of 40.00, the reason Requested by donor, and the Cancel and Issue refund buttons](/images/gifts/gifts-refund-dialog.png)
 </Frame>
+
+You can also refund from the **Edit Gift** dialog of an eligible card gift. **Refund Transaction** refunds everything still left on the gift, with no partial option. Confirm with **Yes, Refund** only if you mean to return that whole amount to the donor's card.
+
+### What a refund does to the gift
+
+- **Full refund.** The gift leaves the gifts list and the count and total shown above it. It appears in the **Refund log** report.
+- **Partial refund.** The gift stays, at the amount you kept. A $100 gift with $40 refunded shows as **$60.00** with **Partially refunded, $40.00 returned** under it, in the gifts list and in the contact's activity, and it counts as $60. It also appears in the **Refund log** report. The row keeps its **Refund** link, so you can refund the rest later.
 
 <Note>
   Refunds are handled by Stripe, so they only apply to card gifts paid through Advocora. Cash, check, and other manually recorded gifts can be edited or deleted, but not refunded.
