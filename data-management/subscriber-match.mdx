@@ -7,6 +7,16 @@ icon: "user-check"
 
 When someone subscribes through a form—or syncs in from Mailchimp or Constant Contact—Advocora tries to recognize them. When it can't be certain, the record waits here in **Subscriber match** for you to confirm.
 
+## Which form signups need review
+
+A signup from a subscribe form skips this queue in two cases: nobody matches its email or address, so a new contact is created; or the email belongs to exactly one person, the first and last name are theirs, and there is nothing else to decide. Everything else waits here, including when:
+
+- The name is different or missing, or more than one person has the email.
+- The person unsubscribed (from all email or from one of the form's lists), reported an email as spam, or their email bounced or isn't opted in.
+- The signup includes a phone number the person doesn't have.
+- The signup includes any address detail that isn't already on the contact, even a city or ZIP with no street.
+- The address matches a contact but the email is new.
+
 ## Where records come from
 
 The page has up to three tabs, depending on your integrations:
@@ -60,6 +70,8 @@ Advocora keeps the opt-out, and shows you a message, in two cases:
 
 - The person previously marked one of your emails as spam. They're added to the lists but won't receive campaigns.
 - They unsubscribed, or their email bounced, after they submitted the form.
+
+If the form showed its email opt-in checkbox and the supporter left it unchecked, the signup isn't treated as consent. Whichever action you choose, the signup doesn't opt the email in: a new email is saved as not opted in and an email already on file keeps its setting. An earlier unsubscribe stays in place, and the person isn't sent to Mailchimp or Constant Contact as subscribed. They're still added to lists they weren't on.
 
 If the submission has no email address, nothing about email consent changes. You need permission to create contacts to process this queue.
 

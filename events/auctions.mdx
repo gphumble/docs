@@ -9,15 +9,16 @@ Enable **Manage auction items** for the event and open **Auction**. Before openi
 
 1. Select **Add lot** and enter its number, name, description, donor, and estimated value as appropriate.
 2. Set the starting bid, minimum increment, and bidding window.
-3. Review the lot's other available settings and keep its **Status** on **Draft** while preparing it.
-4. Save, inspect the lot, and change its **Status** to **Live** when ready to offer it for bidding. The **Status** menu also lets you set **Closed**, **Paid**, or **Unfulfilled** by hand.
-5. Review the public auction page and the event's auction-preview setting. Bidders enroll with their name and email, verify a one-time code, and save a card before bidding; the name is what [Event Match](/data-management/event-match) shows if a winner has to be reconciled by hand.
+3. Under **Photos**, select **Add photos** to add PNG, JPEG, or WebP images. The first photo is the one shown on the lot's card. On a new lot, the photos are added when you save it; if one fails, the lot is still saved and **Save lot** tries the photo again.
+4. Review the lot's other available settings and keep its **Status** on **Draft** while preparing it.
+5. Select **Save lot**, inspect the lot, and change its **Status** to **Live** when ready to offer it for bidding. The **Status** menu also lets you set **Closed**, **Paid**, or **Unfulfilled** by hand.
+6. Review the public auction page and the event's auction-preview setting. Bidders enroll with their name and email, verify a one-time code, and save a card before bidding; the name is what [Event Match](/data-management/event-match) shows if a winner has to be reconciled by hand.
 
 <Frame caption="A lot's settings: (1) starting bid, (2) minimum increment, (3) bidding window, (4) Draft while you prepare it.">
   ![The Edit auction lot dialog with the lot number, name, description, donor, estimated value, starting bid, minimum increment, bidding dates and status](/images/events/auction-lot-dialog.png)
 </Frame>
 
-On the public auction page, bidders select **Details** or the lot title to see the full description, photos, current and minimum next bid, and bidding window, and **Bid now** to bid. Enrolling is once per event: a bidder who returns in the same browser is recognized, and one who verifies their email again does not have to save a card a second time.
+On the public auction page, bidders select **Details** or the lot title to see the full description, photos, current and minimum next bid, and bidding window, and **Bid now** to bid. A lot's price is labeled **Starting bid** until someone bids, **Current high** while bidding is open, and **Winning bid** once bidding has ended. The auction preview on the event page uses the same labels. Enrolling is once per event: a bidder who returns in the same browser is recognized, and one who verifies their email again does not have to save a card a second time.
 
 ## Monitor and close bidding
 
@@ -32,10 +33,12 @@ Review the bids for the lot and its current status. Use **Extend** when you need
 </Frame>
 
 <Warning>
-**Close now** ends bidding and requests a charge to the winning bidder's saved card. Check the lot and bids before confirming. This is a payment action, not merely hiding the lot.
+**Close now** ends bidding and charges the winning bidder's saved card. It can't be undone. This is a payment action, not merely hiding the lot.
 </Warning>
 
-Wait for the result after closing. A close request being accepted does not mean the winner's payment has completed. A lot whose winner is charged successfully ends as **Paid**. Check the final status and use [Event Match](/data-management/event-match) for an unmatched auction buyer.
+Select **Close now** on a live lot. A dialog titled **Close bidding on "(lot name)"?** states the amount the winning bidder's card will be charged, or that the lot has no bids and no one is charged. Check the lot and amount, then select **Close bidding**, or **Cancel** to leave bidding open.
+
+A message then confirms that bidding is closed and, if the lot had bids, that the winning bidder's card is being charged. The list updates on its own after a few seconds. A lot whose winner is charged successfully ends as **Paid**. If the winner's card is declined, Advocora moves on to the next-highest bid and charges that bidder's card; if no bid is left to charge, or the lot had no bids, the lot shows as **Unfulfilled**. Check the final status and use [Event Match](/data-management/event-match) for an unmatched auction buyer.
 
 ## Troubleshooting
 

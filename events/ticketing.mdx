@@ -19,6 +19,7 @@ A **tier** is a buying option—General Admission, VIP, Early Bird, a sponsor ta
 | **Capacity** | Optional limit on how many can be sold |
 | **Admissions per ticket** | How many people one ticket admits |
 | **Visibility** | Public or hidden |
+| **Org absorbs Stripe fees** | Paid events only. Buyers of this tier aren't asked to cover processing fees |
 
 <Note>
   For a **free** event, tiers still define the RSVP options—there's just no price.
@@ -37,6 +38,16 @@ When an order admits more than one person, buyers can also name their guests (em
 On a paid event, a cart that totals $0 and has no merchandise is registered without asking for payment, and $0 tiers are shown as **Free**.
 
 An unpaid checkout holds its seats for 30 minutes, then releases them.
+
+## Who pays processing fees
+
+On a paid event, checkout offers **Cover payment processing fees so 100% of the ticket price goes to the cause.** When it's ticked, a **Processing fees** line shows what is added to the total.
+
+Tick **Org absorbs Stripe fees** on a tier to leave that tier out of the choice. Its buyers pay the listed price, and your organization pays the processing fee out of it.
+
+- When everything in the cart comes from tiers that absorb fees, the checkbox isn't shown.
+- In a mixed cart, the fee is added only for the other tiers and any merchandise.
+- The same applies to [tables](/events/tables): a guest paying for a seat on such a tier isn't offered the choice.
 
 ## Tables
 

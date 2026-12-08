@@ -1,6 +1,6 @@
 ---
 title: "Lists & segments"
-description: "Build audiences two ways—hand-picked lists you curate, and rule-based segments that update themselves."
+description: "Build audiences two ways—hand-picked lists you curate, and rule-based segments that follow your contact data."
 sidebarTitle: "Lists & segments"
 icon: "users"
 ---
@@ -17,7 +17,7 @@ Every campaign goes to an audience. Advocora gives you two kinds, on two tabs of
   </Card>
 
   <Card title="Segments" icon="filter">
-    **Dynamic.** Defined by rules. Membership recalculates automatically as contacts change.
+    **Dynamic.** Defined by rules. Members are looked up again just before each campaign sends.
   </Card>
 </CardGroup>
 
@@ -31,6 +31,26 @@ Choose **Create New List**, give it a name, and save. Open a list to see two tab
 <Frame caption="A list's Members tab: (1) search, (2) filter by subscribed or unsubscribed, (3) Add Members, (4) remove a member.">
   ![The members of a list, each with a name, email address, the date added, a Subscribed status and a Remove action](/images/email/list-members.png)
 </Frame>
+
+### What the Status column means
+
+**Status** shows whether a campaign to this list will reach the person, and why not when it won't.
+
+| Status | Meaning |
+| --- | --- |
+| **Subscribed** | A campaign to this list will be sent to them |
+| **Unsubscribed from this list** | They're unsubscribed from this list only |
+| **Unsubscribed from all email** | They unsubscribed from all of your email |
+| **Bounced** | Their address hard-bounced. This includes an address that was opted in again while the bounce is still on record. See [how to clear a bounce](/email/troubleshooting#one-supporter-did-not-receive-the-message) |
+| **Complained** | They reported one of your emails as spam |
+| **No email address** | There is no email address on their record |
+| **Email opted out** | They have an email address, but none that is opted in |
+
+The **Subscribed** and **Unsubscribed** cards, and the filter, go by list membership only. Someone can count under **Subscribed** there and still show **Bounced** or **Unsubscribed from all email** in the Status column.
+
+### Add members
+
+In **Add Members**, search and tick the people to add. Your selection is kept while you search again. The line above the results counts the results on screen and names the rest, for example "1 of 1 in these results selected, plus 2 from earlier searches". **Select All** and **Deselect All** apply to the results on screen only. The bottom of the dialog shows the total selected.
 
 ## Working with segments
 
@@ -51,7 +71,7 @@ Choose **Create New Segment**, name it, then build the rules:
     Choose **Preview**, or **Preview Matching Individuals** under the conditions, to see how many individuals match and a sample of who. Both buttons do the same thing.
   </Step>
   <Step title="Create Segment">
-    Save it. Open the segment and use **Refresh** anytime to recalculate.
+    Save it. The members shown on a segment's page are looked up when you open the page or select **Refresh**, so a contact changed since then won't show until you refresh. A campaign sent to the segment looks up its members again just before it sends.
   </Step>
 </Steps>
 
@@ -64,7 +84,7 @@ Choose **Create New Segment**, name it, then build the rules:
 </Note>
 
 <Tip>
-  Use a **list** for a known, unchanging group and a **segment** when you want the audience to keep itself current (like "gave in the last 90 days").
+  Use a **list** for a known, unchanging group and a **segment** when you want each send to go to whoever matches the rules at that moment (like "gave in the last 90 days").
 </Tip>
 
 ## Verify audience changes

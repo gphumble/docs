@@ -14,12 +14,12 @@ You need donation-form management permission, a charges-enabled [payment account
 1. Under **Basics**, enter the **Form name**, choose the **Connect account**, and leave **Status** as **Draft** while preparing it.
 2. Under **Amounts**, enter suggested dollar amounts separated by commas, such as `25, 50, 100, 250`. Set the default, minimum, and maximum amounts. Enable **Allow custom amount** if donors may choose their own amount.
 3. Under **Recurring**, choose whether to enable recurring donations and select the intervals to offer.
-4. Choose whether to show fee coverage and employer/occupation fields. Supply your organization's approved disclaimer or paid-for-by wording where applicable.
+4. Choose whether to show fee coverage and employer/occupation fields. With fee coverage on, the donor's checkbox quotes the processing fee for the amount they've chosen. Supply your organization's approved disclaimer or paid-for-by wording where applicable.
 5. Review wallet-payment options. Availability to a donor also depends on their device/browser and the payment setup.
 6. Set branding, logo, background, page heading, supporting text, and thank-you message. Review both hosted-page and embed appearance.
 7. Under **Routing**, choose the gift designation, gift account, and optional project. A gift account categorizes the gift in Advocora; the Connect account processes the payment.
 8. If using sub-projects, either pin the form to one sub-project or allow the donor to choose. Review the available choices and the donor-facing label.
-9. Select the required receipt templates. Configure allowed website origins if embedding, then save.
+9. Select the required receipt templates. If you're embedding the form, list each website under **Websites that host this form**, one URL per line, then save. This sets up Apple Pay and Google Pay on those sites. It doesn't stop other sites from embedding the form.
 
 <Frame caption="Basics, Amounts and Recurring: (1) Connect account, (2) Status, (3) Suggested amounts, (4) Allow custom amount, (5) recurring donations and the intervals to offer.">
   ![The Basics, Amounts and Recurring sections of a sample donation form](/images/forms/forms-donation-basics.png)
@@ -43,7 +43,7 @@ An online payment is not the same as manually [recording a gift](/gifts/record-a
 | Save requests a receipt template | Choose a one-time template and, when recurring is enabled, a recurring template. |
 | Amount validation fails | Use positive dollar values, at least one suggested amount, and a minimum no greater than the maximum. |
 | The public page is unavailable | Confirm Published was saved and use the copied public link. |
-| A wallet button is missing | Check the form setting, browser/device support, and the embedded host's allowed origin. |
+| A wallet button is missing | Check the form setting, browser/device support, and that the website showing the form is listed under **Websites that host this form**. |
 | A donor did not receive a receipt | Check the email address and receipt template. Preserve the payment details for support rather than asking the donor to pay again. |
 
 See [Payments](/settings/payments), [Embedding forms](/forms/embedding), and [Recurring gifts](/gifts/recurring-gifts).
