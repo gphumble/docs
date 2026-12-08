@@ -23,6 +23,8 @@ Begin by identifying the message: a campaign, a gift receipt, a form confirmatio
 
 Adding a person to a list does not override suppression. Do not repeatedly resend to an address that has bounced or opted out.
 
+An address that hard-bounced stays unmailable until the bounce is cleared, even if it was later opted in again. Campaigns and automations skip it, and the list's **Status** column shows the person as **Bounced**. See [list member statuses](/email/lists-and-segments#what-the-status-column-means). Once you know the address works again, edit the person on the contact, make sure **Opted In** is checked beside that email, and select **Save Changes**; saving with **Opted In** checked clears the bounce. Approving a new signup from that person in [Subscriber match](/data-management/subscriber-match) also clears it, unless they left the form's email opt-in checkbox unchecked, they reported one of your emails as spam, or the address bounced after they submitted the form.
+
 ## A receipt or confirmation is missing
 
 Check the template selected on the form, gift account, or event. Confirm the triggering action actually completed. Manual event registration confirmation is off by default and must be selected explicitly.
@@ -33,6 +35,6 @@ A gift receipt goes to the donor recorded on the gift. When a gift has no specif
 
 ## A scheduled campaign has not finished
 
-Check its chosen timezone, scheduled date, and current status. Sending is processed in batches. Capture the details for support if it remains stuck; inspect delivery activity before duplicating the campaign.
+Check its scheduled date and time, which are in your organization's time zone, and its current status. Sending is processed in batches. Capture the details for support if it remains stuck; inspect delivery activity before duplicating the campaign.
 
 See [Campaigns](/email/campaigns), [Templates](/email/templates), and [Get support](/getting-started/get-support).

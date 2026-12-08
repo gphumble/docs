@@ -17,11 +17,11 @@ Prepare a [verified sending domain](/settings/sending-domains), a sender address
 
 ## Build the campaign
 
-1. In **Basic Details**, enter the internal campaign name, **Subject Line**, optional **Preheader Text**, sender name/email, and optional reply-to address. Review tracking settings.
-2. In **Design Email**, choose a template, build the message, or choose **Paste HTML** to bring in an email designed in another tool (see [Paste HTML](/email/templates#paste-html-from-another-design-tool)). Add your content, links, and an **Unsubscribe** block. **Next** stays unavailable until the design is saved with an unsubscribe link, and while pasted code has unsaved changes; a message beside the button says what is missing. Check any personalization fields and their fallbacks. A campaign fills in the recipient's first, last and full name, your organization's name, address, phone and website, and the current date and year; other merge tags are sent as written.
-3. In **Select Recipients**, choose **Email List** or **Segment**, then select the audience. If needed, choose an exclusion segment. Review the resulting count.
+1. In **Basic Details**, enter the internal campaign name, **Subject Line**, optional **Preheader Text**, sender name/email, and optional reply-to address. The sender name, sender email, and reply-to are filled in from your verified sending domain; change them if you need to. Review tracking settings.
+2. In **Design Email**, choose a template, build the message, or choose **Paste HTML** to bring in an email designed in another tool (see [Paste HTML](/email/templates#paste-html-from-another-design-tool)). Add your content, links, and an **Unsubscribe** block. **Next** stays unavailable until the design is saved with an unsubscribe link, and while pasted code has unsaved changes; a message beside the button says what is missing. Check any personalization fields and their fallbacks. A campaign fills in the recipient's first, last and full name, your organization's name, address, phone and website, and the current date and year; other merge tags are sent as written. **Use a Template** lists published templates only.
+3. In **Select Recipients**, choose **Email List** or **Segment**, then select the audience. If needed, choose an exclusion segment. Review **Total Recipients**: the number of people the email will be sent to, counting only those who are opted in and haven't unsubscribed or bounced, after any exclusion. When the audience or the exclusion is a segment, its members are looked up again just before sending, so the final number can differ.
 4. In **Schedule**, add up to three test email addresses and send a test. The test fills merge tags with sample values (your organization's details are real), and its unsubscribe links are switched off. Open it on a desktop and phone; check subject, sender, layout, links, and personalization.
-5. Choose immediate sending or a future date/time and its timezone. The timezone you select determines when the scheduled send runs.
+5. Choose **Send Immediately** or **Schedule for Later** and a date and time. The time is always in your organization's time zone, wherever you are. The **Time Zone** box shows that zone and can't be changed here; change it in [Settings → Organization](/settings/organization). **Scheduled Send Time** shows the time with its zone, such as "9:00 AM PST".
 6. In **Review & Send**, check each section again. Use the edit controls to correct anything before selecting **Send Campaign Now** or **Schedule Campaign**.
 
 <Frame caption="The five steps run across the top (1). In Basic Details: (2) the internal campaign name, (3) Subject Line, (4) the sender's email address.">
@@ -40,15 +40,15 @@ Sending starts delivery to your audience. Check the audience and exclusions befo
 
 ## Confirm the result
 
-Return to the campaign list and check the status. A scheduled campaign should show **Scheduled**; an immediate campaign progresses through **Sending** to **Sent**. Large audiences can take time because delivery is processed in batches.
+Return to the campaign list and check the status. A scheduled campaign should show **Scheduled**, with its send time under the date; an immediate campaign progresses through **Sending** to **Sent**. Large audiences can take time because delivery is processed in batches.
 
 **Sent** describes campaign processing, not a guarantee that every recipient received the message. Use [analytics](/email/analytics) to examine deliveries, bounces, opens, and clicks.
 
-The audience count leaves out addresses that have opted out of marketing, so it can be lower than the number of people on the list. It is still a preview: suppression checks run again during sending, so the final sent count can be smaller. Re-adding someone to a list does not guarantee that a suppressed address can receive email.
+The audience count leaves out people who have opted out, unsubscribed, or bounced, so it can be lower than the number of people on the list. It is still a preview: suppression checks run again during sending, so the final sent count can be smaller. Re-adding someone to a list does not guarantee that a suppressed address can receive email.
 
 ## Edit, duplicate, or cancel
 
-Use the campaign list's available actions to edit eligible drafts/scheduled campaigns, duplicate a campaign into a new draft, or cancel a schedule. Confirm the resulting status after the action. If a campaign is already sending, cancellation cannot undo messages already sent.
+Use the campaign list's available actions to edit eligible drafts/scheduled campaigns (the eye icon opens a draft or scheduled campaign for editing, and opens the results of any other campaign), duplicate a campaign into a new draft, or cancel a schedule. Confirm the resulting status after the action. If a campaign is already sending, cancellation cannot undo messages already sent.
 
 ## Troubleshooting
 
@@ -59,7 +59,8 @@ Use the campaign list's available actions to edit eligible drafts/scheduled camp
 | Sender/domain error | Use an active verified domain and a From address belonging to it. |
 | Unsubscribe error | Go back to **Design Email**, add an **Unsubscribe** block from the Blocks list and save the design. For pasted code, select **Add unsubscribe links** above the code and save. Do not replace it with a plain-text promise to unsubscribe. |
 | Test fails | Confirm the test addresses, saved message content, sender, and domain. Resolve the failure before scheduling. |
-| A scheduled send is late | Check the selected timezone and campaign status. Capture the campaign name and scheduled time, then choose **Support** in your avatar menu. |
+| A scheduled send is late | Check the campaign status and your organization's time zone under **Settings → Organization**; scheduled times always use it. Capture the campaign name and scheduled time, then choose **Support** in your avatar menu. |
+| The Schedule step says it could not load your organization's time zone | Select **Try again**, or choose **Send Immediately**. A send time can't be set until the zone loads. |
 | Sending or failed status persists | Choose **Support** in your avatar menu and include the campaign name, time, and visible error. Check delivery activity before starting a duplicate send. |
 
 See [Templates](/email/templates) for message design and [Email troubleshooting](/email/troubleshooting) for recipient delivery problems.

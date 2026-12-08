@@ -16,7 +16,7 @@ Create the destination [email lists](/email/lists-and-segments). You need at lea
 3. Under **Fields**, choose whether to collect phone and mailing address. Configure the email and phone/SMS opt-in checkboxes and their wording to reflect what the supporter is agreeing to.
 4. Under **Confirmation email**, enable **Send a confirmation email after submission** if needed and select its required template.
 5. Add branding, headings, thank-you message, disclaimer, logo, and background as needed.
-6. Add allowed embed origins if the form will be used on another website.
+6. If the form will be used on another website, list that site under **Websites that host this form**, one URL per line. This tells Advocora where the form is embedded. It doesn't stop other sites from embedding it.
 7. Save, set **Published**, save again, and check the public link or [embed](/forms/embedding).
 
 <Frame caption="Fields and Confirmation email: (1) collect a phone number, (2) collect a mailing address, (3) the email opt-in checkbox, (4) the phone/SMS opt-in checkbox, (5) Send a confirmation email after submission.">
@@ -27,9 +27,24 @@ Create the destination [email lists](/email/lists-and-segments). You need at lea
   ![A public subscribe form with name, email, phone and address fields, the two opt-in checkboxes and a Subscribe button](/images/forms/forms-subscribe-public.png)
 </Frame>
 
+## What the email opt-in checkbox does
+
+When **Email opt-in checkbox** is on, the supporter's choice decides whether their email is opted in:
+
+- **Checked** — a new subscriber's email is opted in and can receive campaigns.
+- **Unchecked** — the person is still added to the form's lists, but a new email is saved as not opted in, so campaigns and automations skip it. An email already on file keeps the setting it had. An unchecked box never puts someone back on a list they unsubscribed from, and never sends them to Mailchimp or Constant Contact as subscribed.
+
+When the checkbox is off, submitting the form is the consent, and a new subscriber's email is opted in.
+
 ## What happens after submission
 
-The submitted details enter the matching process. Review **Data Management → Subscriber Match** when a signup needs a person or household selected or created. Do not assume that a submitted email already has a completed contact record or final list membership.
+Advocora compares the submission with your contacts:
+
+- **Nobody matches the email or the address.** A new contact is created and added to the form's lists.
+- **The email belongs to one person, and the first and last name are theirs.** The person is added to the form's lists straight away, with no review. This happens only when there is nothing else to decide: their email is opted in and hasn't bounced, they haven't unsubscribed (from all email or from one of this form's lists) or reported an email as spam, and the submission adds no new phone number and no address that isn't already on their contact.
+- **Anything else** waits in **Data Management → Subscriber Match** for someone to review. See [Match subscribers to contacts](/data-management/subscriber-match).
+
+A submission never re-subscribes someone who opted out, or adds a phone number or address to a contact, without a review. Do not assume that a submitted email already has a completed contact record or final list membership.
 
 If confirmation is enabled, check the template and recipient address when a message is missing. A submission can succeed even when a later email step needs attention.
 
@@ -38,6 +53,6 @@ If confirmation is enabled, check the template and recipient address when a mess
 - **Cannot publish:** select at least one destination list and resolve any required-template message.
 - **Expected field is missing:** check the field toggle and save the form.
 - **Subscriber missing from a list/contact:** search for the email, then review [Subscriber match](/data-management/subscriber-match) before entering a duplicate.
-- **Existing supporter remains unsubscribed:** inspect their communication preferences and suppression status; a new signup should not be treated as permission to bypass a prior opt-out without review.
+- **Existing supporter remains unsubscribed:** a returning subscriber who had opted out waits in [Subscriber match](/data-management/subscriber-match) until someone reviews the signup. If they left the email opt-in checkbox unchecked, the earlier opt-out stays in place.
 
 Use a fictional test supporter and an address you control when checking the signup flow.

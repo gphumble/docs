@@ -1,6 +1,6 @@
 ---
 title: "Embed a form on your website"
-description: "Publish a form, authorize your website origin, and add the generated embed code."
+description: "Publish a form, list the website that hosts it, and add the generated embed code."
 ---
 
 You can embed published donation, subscribe, and membership enrollment forms in an existing website. You need access to the website editor as well as permission to edit the Advocora form.
@@ -8,7 +8,7 @@ You can embed published donation, subscribe, and membership enrollment forms in 
 ## Add the embed
 
 1. Open the saved form under **Admin Settings** and complete its setup.
-2. Under **Allowed embed origins**, enter the website origins that will host it, one per line. Use an origin such as `https://www.example.org`, without a page path. `https://example.org` and `https://www.example.org` are different origins; include both if both serve the page.
+2. Under **Websites that host this form**, enter each website that will show the form, one URL per line. Use an address such as `https://www.example.org`, without a page path. `https://example.org` and `https://www.example.org` count as different sites; include both if both serve the page. On a donation form, this list sets up Apple Pay and Google Pay on those sites. It doesn't stop other sites from embedding the form.
 3. Set the form to **Published** and save.
 4. Find its embed section and copy **Script (recommended)**.
 5. Paste the complete snippet into your website's custom HTML/code block at the desired location, then publish that website page.
@@ -31,9 +31,9 @@ For donation embeds, preserve the payment permission included in the generated i
 | Symptom | Recovery |
 | --- | --- |
 | No embed code appears | Publish and save the form first. |
-| The form is blank or refused | Check the public form link, saved status, exact allowed origin, and whether the website strips scripts or iframes. |
+| The form is blank or refused | Check the public form link, the saved status, and whether the website strips scripts or iframes. |
 | The form is cut off | Restore the complete generated snippet or have the website administrator set the fallback iframe height. |
-| Hosted form works but embed fails | Compare the actual website origin with the allowed origins, including scheme and www. |
-| Payment wallet is absent | Review the form's wallet settings, payment-domain setup, and browser/device eligibility. |
+| Hosted form works but embed fails | Paste the complete generated snippet again and confirm the website didn't remove part of it. |
+| Payment wallet is absent | Review the form's wallet settings and browser/device eligibility, and confirm the website is listed under **Websites that host this form**, including `https` and `www` exactly as visitors see it. |
 
 If you change a form's content, reload the website page to check the updated result. Keep the original public link available as a fallback while resolving website-specific embed issues.
