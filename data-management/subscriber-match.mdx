@@ -1,11 +1,11 @@
 ---
 title: "Match subscribers to contacts"
-description: "Link form submissions and email-provider subscribers to the right contact—or add them as new ones."
+description: "Link form signups to the right contact—or add them as new people."
 sidebarTitle: "Subscriber match"
 icon: "user-check"
 ---
 
-When someone subscribes through a form—or syncs in from Mailchimp or Constant Contact—Advocora tries to recognize them. When it can't be certain, the record waits here in **Subscriber match** for you to confirm.
+When someone subscribes through a form, Advocora tries to recognize them. When it can't be certain, the record waits here in **Subscriber match** for you to confirm.
 
 ## Which form signups need review
 
@@ -19,15 +19,11 @@ A signup from a subscribe form skips this queue in two cases: nobody matches its
 
 ## Where records come from
 
-The page has up to three tabs, depending on your integrations:
-
-- **Form Submissions** — signups from your [subscribe](/forms/subscribe-forms) and other forms
-- **Mailchimp Unmatched** — shown when Mailchimp is connected
-- **CC Unmatched** — shown when Constant Contact is connected
+The page lists signups from your [subscribe forms](/forms/subscribe-forms). Subscribers from Mailchimp and Constant Contact are no longer reviewed here; Advocora no longer connects to either.
 
 Form submissions show a **Match Type** badge—_Email Match_, _Address Match_, _Email & Address Match_, or _Email Match / Different Address_—to hint at how confident the suggestion is.
 
-<Frame caption="The Form Submissions tab: (1) the Match Type badge, (2) Review opens the record.">
+<Frame caption="The submissions list: (1) the Match Type badge, (2) Review opens the record.">
   ![The Form Submissions list with each submission's date, form, email, match type badge, suggested match and a Review button](/images/data-management/subscriber-match-queue.png)
 </Frame>
 
@@ -46,7 +42,7 @@ Form submissions show a **Match Type** badge—_Email Match_, _Address Match_, _
     - **Add New Individual** — add them as a person within the contact.
     - **Ignore Submission** — set the record aside.
 
-    **Create New Contact** is offered on the Mailchimp and Constant Contact tabs, not on **Form Submissions**.
+    There is no **Create New Contact** action here: a signup that matches nobody becomes a new contact on its own.
   </Step>
 </Steps>
 
@@ -71,7 +67,7 @@ Advocora keeps the opt-out, and shows you a message, in two cases:
 - The person previously marked one of your emails as spam. They're added to the lists but won't receive campaigns.
 - They unsubscribed, or their email bounced, after they submitted the form.
 
-If the form showed its email opt-in checkbox and the supporter left it unchecked, the signup isn't treated as consent. Whichever action you choose, the signup doesn't opt the email in: a new email is saved as not opted in and an email already on file keeps its setting. An earlier unsubscribe stays in place, and the person isn't sent to Mailchimp or Constant Contact as subscribed. They're still added to lists they weren't on.
+If the form showed its email opt-in checkbox and the supporter left it unchecked, the signup isn't treated as consent. Whichever action you choose, the signup doesn't opt the email in: a new email is saved as not opted in and an email already on file keeps its setting. An earlier unsubscribe stays in place. They're still added to lists they weren't on.
 
 If the submission has no email address, nothing about email consent changes. You need permission to create contacts to process this queue.
 
@@ -79,4 +75,4 @@ If the submission has no email address, nothing about email consent changes. You
 
 Search the contact's individual and the intended email list after the action. Confirm both the contact data and communication preferences before treating the signup as ready for a campaign. When multiple household members share an address, compare the submitted name rather than automatically selecting the primary person.
 
-If review fails, refresh the queue and search the contact before retrying. If no matching record appears, check which source tab and filters are selected.
+If review fails, refresh the queue and search the contact before retrying. If no matching record appears, the signup may already have been processed.
