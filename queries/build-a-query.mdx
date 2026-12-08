@@ -98,7 +98,9 @@ These fields are in the **Events** category, in **Contacts/Households** and **In
 
 ## Saved queries
 
-The **Saved queries** tab lists everything you've saved. Filter by search, result mode, and ownership; click any query to load it back into the builder to run, adjust, or remove.
+The **Saved queries** tab lists everything you've saved. Filter by search, result mode (**Contacts**, **Individuals**, or **Gifts**), and ownership; click any query to load it back into the builder to run, adjust, or remove. The builder fills in with the query's result mode and conditions, so you can edit them, run the query, and save it. Saving creates a new saved query; it does not overwrite the one you loaded.
+
+Going back to the **Saved queries** tab clears the loaded query, so the **Query builder** tab then starts empty. Save your edits before you switch.
 
 <Tip>
   A query is the fastest way to build a one-time list. If you want an audience that keeps itself current for email, build a [segment](/email/lists-and-segments) instead.
@@ -108,4 +110,4 @@ The **Saved queries** tab lists everything you've saved. Filter by search, resul
 
 Start with a narrow example whose outcome you can verify. Inspect several rows after running the query, then adjust the conditions. AND requires every condition in the group; OR permits any condition. Use nested groups when those rules need to be combined. Choose **Run Query** again after editing conditions before using a bulk action.
 
-For no results, remove conditions one at a time and confirm the result mode. For too many results, check OR groups and whether an empty condition is broadening the query. See [Act on selected results](/queries/bulk-actions) before editing records in bulk.
+If the builder reports **No field is chosen. Choose a field or remove this condition.**, a condition row was added but never filled in; choose its field or remove the row. For no results, remove conditions one at a time and confirm the result mode. For too many results, check OR groups and whether an empty condition is broadening the query. See [Act on selected results](/queries/bulk-actions) before editing records in bulk.
