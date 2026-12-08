@@ -1,43 +1,19 @@
 ---
 title: "Integrations"
-description: "Connect Mailchimp or Constant Contact to sync list members and pull engagement back into Advocora."
+description: "Connect Advocora to Conservative States and keep supporters and actions in sync."
 sidebarTitle: "Integrations"
 icon: "plug"
 ---
 
-The **Integrations** page connects Advocora to an outside email marketing provider, so you can keep using a tool your team already knows while your data stays in sync.
-
-## Available integrations
-
-<CardGroup cols={2}>
-  <Card title="Mailchimp" icon="mailchimp">
-    Sync email list members to Mailchimp audiences and pull engagement back.
-  </Card>
-
-  <Card title="Constant Contact" icon="envelope">
-    Sync members to Constant Contact and pull open/click activity back.
-  </Card>
-</CardGroup>
-
-## Connecting
-
-Choose **Connect** on a provider and follow the prompts to authorize it. Once connected, the provider shows a **Connected** badge and a **Manage** button for its settings.
-
-<Frame caption="The Integrations page: (1) Connect on a provider; (2) a Connected badge and (3) Manage, shown here on Conservative States.">
-  ![The Integrations page listing Mailchimp and Constant Contact, each with a Connect button, and Conservative States with a Connected badge and a Manage button](/images/settings/integrations-providers.png)
-</Frame>
+The **Integrations** page connects Advocora to Conservative States. It appears in the Settings menu only when the Conservative States integration is enabled for your organization. Otherwise the page says no integrations are available.
 
 <Note>
-  You can have **one** provider connected at a time. To switch, open the connected provider's management page and disconnect it first—then connect the other.
+  Advocora no longer connects to Mailchimp or Constant Contact. Email lists, campaigns and automations are managed and sent in Advocora. Campaigns synced from Constant Contact in the past still appear in [Email Analytics](/email/analytics) and on each contact's email activity.
 </Note>
-
-<Tip>
-  Once connected, unmatched subscribers from your provider show up in [Subscriber match](/data-management/subscriber-match) so you can tie them to contacts.
-</Tip>
 
 ## Conservative States
 
-If the Conservative States integration is enabled for your organization, its own card appears on this page. It is separate from your email provider, so you can use both. Changing the connection or running a sync requires permission to manage integrations.
+Choose **Connect** on the Conservative States card and follow the prompts. Once connected, the card shows a **Connected** badge and a **Manage** button. Changing the connection or running a sync requires permission to manage integrations.
 
 Advocora checks for new supporters and actions every few minutes while the connection is active. Use the **Sync** controls when you need more:
 
@@ -54,9 +30,3 @@ Advocora checks for new supporters and actions every few minutes while the conne
 </Frame>
 
 If the sync controls are unavailable, repair the connection at the top of the page first. See [Advocacy](/advocacy/overview) for working with the imported activity.
-
-## After connecting
-
-Open the provider's management page and review its list mapping and sync state. Check a sample individual and destination list before relying on a large sync. Use the corresponding unmatched-subscriber queue for people who could not be linked automatically.
-
-If authorization fails, confirm you used the intended provider account and have access to its audience/list. If a sync fails, record the provider, affected list, time, and visible message, then choose **Support** in your avatar menu. Advocora-native campaigns can be sent without connecting an external provider.
