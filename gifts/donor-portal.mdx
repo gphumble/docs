@@ -29,7 +29,15 @@ Every donor with a recurring gift can manage it themselves through a secure, pri
 
 ## How the link works
 
-The portal opens from a private link unique to that donor—typically included in their receipt or a management email. No password is needed; the link itself is the key.
+The portal opens from a private link unique to that donor—typically included in their receipt or a management email. No password is needed; the link itself is the key. Unless your organization has turned these emails off, donors also get this link by email when a payment fails. See [when a payment fails](/gifts/recurring-gifts#when-a-payment-fails).
+
+## Fixing a failed payment
+
+If the donor's last payment didn't go through, the status reads **Payment failed**. A message on the page offers **Update payment method**. When the donor saves a new payment method, Advocora charges the most recent unpaid payment right away. It doesn't charge earlier missed payments.
+
+- **It goes through.** The page confirms the payment went through.
+- **It hasn't cleared yet**, which is common for bank debits. The page says the payment is being processed and can take a few days.
+- **It is declined again.** The new payment method is still saved, and the page asks the donor to try a different card or contact their bank. If Stripe was still retrying the payment, it continues on its usual schedule.
 
 <Warning>
   The link can expire or be revoked for security. If a donor sees "This link has expired or been revoked," send them a fresh one. After several failed attempts the page pauses briefly before it can be tried again.

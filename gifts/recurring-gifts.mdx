@@ -20,14 +20,36 @@ Each row shows the **donor**, **amount**, **interval**, **status**, when it **st
 | Status | How to interpret it |
 | --- | --- |
 | Active | The recurring record is active. Check the payment subscription for actual billing. |
+| Past due | A payment failed and Stripe is still trying. The reason and the date of the next try appear under the status. |
+| Unpaid | Stripe has stopped trying but has not canceled the gift. Under the status it says **No more automatic tries.** |
 | Paused | The record is paused; confirm the payment-provider state before promising no charges. |
-| Canceled | The recurring arrangement has ended or been marked cancelled. |
+| Canceled | The recurring arrangement has ended or been marked cancelled. When Advocora knows why, the reason appears under the status: **Payment failed**, **Payment disputed**, **Canceled by donor**, or **Canceled by staff**. |
+
+The **Past due** status filter lists every gift whose payment is failing, including unpaid ones. The same status and reason appear in the **Recurring gifts** card on the contact's profile.
 
 A manually entered recurring record does not collect a card or create a paid subscription by itself.
 
 ### Intervals
 
 Recurring gifts run **Monthly**, **Quarterly**, or **Annually**.
+
+## When a payment fails
+
+When a Stripe payment for a recurring gift or a membership fails, Stripe tries again over the following days. If the tries run out, Stripe stops the gift. Advocora sends these emails:
+
+| When | The donor gets | Your chosen staff get |
+| --- | --- | --- |
+| A payment first fails | An email with a link to update their payment method | An email with the donor, amount, reason, and next try |
+| It is still failing at the third try and Stripe will try again | One reminder | Nothing more |
+| Stripe stops the gift | An email saying it has stopped and they will not be charged again, with a link to start again where one is available | An email saying the gift has ended |
+
+Donor emails go out under the name and sending domain used for that gift's receipts. When the donor saves a new payment method from the link, the most recent unpaid payment is charged right away. Earlier missed payments are not charged. See [fixing a failed payment](/gifts/donor-portal#fixing-a-failed-payment).
+
+To choose who on your team gets these emails, or to turn either kind off, go to [Settings > Payments](/settings/payments#failed-recurring-payments).
+
+<Note>
+  If the donor has no working email address on file, the email could not be sent, or donor emails are turned off, the staff email says that the donor has not been told. Contact the donor another way.
+</Note>
 
 ## Add a recurring gift
 
@@ -54,7 +76,7 @@ Choose **New Recurring Gift**. The button appears only if your role can create g
 
 ## Editing and canceling
 
-Use the **pencil** to change amount, frequency, or status. If you set the status to **Canceled**, you'll also set the cancellation date.
+Use the **pencil** to change amount, frequency, or status. If you set the status to **Canceled**, you'll also set the cancellation date, and the gift shows **Canceled by staff**. When a payment is failing, the dialog keeps the **Past due** or **Unpaid** status, so saving another change doesn't hide the failure. Only a successful payment in Stripe clears it.
 
 <Note>
   When a recurring gift is managed through **Stripe**, a banner says so and shows the subscription ID. For those, use **Cancel Subscription** to stop future charges properly. It cancels the subscription in Stripe immediately and can't be undone. The button appears only if your role can delete gifts.
