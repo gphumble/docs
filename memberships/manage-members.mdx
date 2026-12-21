@@ -40,7 +40,7 @@ When a new membership takes effect, Advocora closes the household's earlier acti
   An earlier membership that bills through a Stripe subscription is **not** closed. It stays active and the card keeps being charged until its subscription is canceled in Stripe. Before you add a replacement, check for one and cancel its subscription in your Stripe account.
 </Warning>
 
-To move someone to a higher tier without creating a second membership, use **Upgrade tier** instead.
+To move someone to another tier without creating a second membership, use **Change tier** (**Upgrade tier** on a membership billed by card) instead.
 
 ## Review an existing membership
 
@@ -59,7 +59,7 @@ A membership record is organised in tabs:
   ![A sample membership record with Upgrade tier, Record renewal payment, Make complimentary and Cancel auto-renewal buttons above the Overview, Members, Billing and renewals, and Notes tabs](/images/memberships/membership-record.png)
 </Frame>
 
-Some actions are limited by your role. Cancelling a membership, upgrading its tier, granting a complimentary membership, and deleting one are reserved for administrators. Managers can add or remove covered members, record and attach offline payments, and write notes.
+Some actions are limited by your role. Cancelling a membership, changing its tier, recording a refund, granting a complimentary membership, and deleting one are reserved for administrators. Managers can add or remove covered members, record and attach offline payments, and write notes.
 
 If the member joined with a [discount code](/settings/memberships#offer-a-discount-code), the code and the amount it takes off appear under the tier name.
 
@@ -75,6 +75,8 @@ How the payment moves the term end depends on where the membership is:
 | Any payment after that | The term extends by one full term length. Renewing early loses nothing—the new term runs from the existing term end, not from the payment date. |
 | A payment that arrives after the term already ended | A fresh term starts from the payment date, so a member who renews late still gets a full term. |
 
+A payment that was refunded in full doesn't count as an earlier payment. If the first payment was refunded in full, the payment that replaces it settles the term instead of adding another.
+
 Recording a payment also brings a lapsed membership back to active. A canceled one stays canceled.
 
 Memberships paid through an externally managed payment subscription renew themselves; record a payment only for offline ones. Lifetime memberships never renew, so a renewal payment can't be recorded on them.
@@ -89,7 +91,27 @@ If an offline member has paid before and those gifts aren't on the membership ye
 
 **Detach** removes the link from an offline membership. The gift itself stays in the donor's giving history, and the term doesn't change.
 
-## Upgrade to a higher tier
+## Record a refund you paid back yourself
+
+When you return a payment that came in by check, cash, or another offline method, record the refund on the payment so the history shows both. Recording a refund doesn't send any money; it is the record of a refund you have already paid.
+
+1. On **Billing & renewals**, choose **Refund** beside the payment.
+2. Enter the **Refund amount**. It starts at the amount not yet refunded; lower it for a partial refund. It can't be more than that amount.
+3. Enter the **Refund date**, how it was **Refunded by**, and the **Check number** of your refund check (**Reference** for other methods). Add **Notes** if you need them.
+4. To take back the term the payment paid for, select **Undo the renewal this payment bought**.
+5. Choose **Record refund**.
+
+The payment stays in the history: a full refund is marked **refunded**, a partial one shows the amount refunded, and the refund date, method, and number appear under it. A fully refunded payment no longer counts in giving totals; a partly refunded one counts at what you kept. A note describing the refund is added to the **Notes** tab.
+
+**Undo the renewal this payment bought** puts the term end back. When Advocora has the term end from before the payment, it fills it in; otherwise enter it. It can't be later than the current term end. A date in the past makes the membership **Lapsed** from the day after it; a canceled membership stays **Canceled** and a pending one stays pending. The option is offered only on offline memberships with a term end, not on lifetime ones, and a renewal can be undone only once.
+
+If you recorded a full refund without it, choose **Undo renewal** beside the refunded payment to put the term end back afterwards.
+
+A payment taken by card has no **Refund** link here. Refund it from [Gifts](/gifts/manage-gifts), so the money goes back to the card.
+
+## Change the tier
+
+On a membership that isn't billed by card the button reads **Change tier**; on one that is, **Upgrade tier**. Both open the same form.
 
 **Upgrade tier** moves an active or pending membership to a tier that costs more on the same billing schedule. The term end doesn't change. Choose the new tier to see the **Difference to collect** before you confirm.
 
@@ -101,16 +123,22 @@ If an offline member has paid before and those gifts aren't on the membership ye
 
 The new tier must be active, have the same term length, offer the member's billing schedule, cover everyone on the membership, and be priced higher. Otherwise the dialog says why it can't be chosen. Members who pay by card can also upgrade themselves, on the same terms, from their private [recurring gift link](/gifts/donor-portal).
 
+### Correct a membership recorded on the wrong tier
+
+If the payment on file was for a different tier than the one the membership was put on, select **This is a correction** in the same form, then choose **Confirm correction**. The membership moves to the tier you choose, no payment is recorded, the term end doesn't change, and a note is added to the **Notes** tab. A correction can move to a tier at any price, higher or lower, and works on a lapsed or canceled membership too (there it is the only option). The new tier must still be active, have the same term length, offer the member's billing schedule, and cover everyone on the membership. It isn't offered on a membership billed by card.
+
 ## Make a membership complimentary
 
 **Make complimentary** grants an active, pending, or past-due membership for free. Set an expiry, or leave **Expires (optional)** blank for one that doesn't end. If the member pays through a Stripe subscription, that subscription is set to end at the close of the period already paid for, so there are no future charges. If Stripe can't be reached, the membership is left unchanged.
 
 ## Cancel auto-renewal
 
-Cancelling an offline or complimentary membership marks it **Canceled** straight away. It doesn't refund anything.
+Cancelling an offline or complimentary membership marks it **Canceled** straight away. It doesn't refund anything; to record a refund, see [Record a refund you paid back yourself](#record-a-refund-you-paid-back-yourself).
+
+For a member who pays by card, **Cancel auto-renewal** tells Stripe to stop the subscription at the end of the period already paid for. Nothing is refunded. The membership stays active until then and turns **Canceled** when Stripe confirms. If Stripe can't be reached, or can't find the subscription, the membership is left unchanged and the message says what to do next.
 
 <Warning>
-  For a member who pays through a Stripe subscription, don't rely on **Cancel auto-renewal** alone. Check the subscription in your Stripe account, cancel it there if it's still active, and confirm it has stopped before telling the member that billing has ended.
+  A subscription created before your organization connected Stripe to Advocora can't be changed from Advocora. The message says so and names the subscription; cancel it in your own Stripe account, and the membership turns **Canceled** once Stripe confirms.
 </Warning>
 
 ## Keep notes on a membership
