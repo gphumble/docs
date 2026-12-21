@@ -24,7 +24,7 @@ Use a computer, or a tablet in landscape, to design the email. On a phone you ca
 3. In **Select Recipients**, choose **Email List** or **Segment**, then select the audience. If needed, choose an exclusion segment. Review **Total Recipients**: the number of people the email will be sent to, counting only those who are opted in and haven't unsubscribed or bounced, after any exclusion. When the audience or the exclusion is a segment, its members are looked up again just before sending, so the final number can differ.
 4. In **Schedule**, add up to three test email addresses and send a test. The test fills merge tags with sample values (your organization's details are real), and its unsubscribe links are switched off. Open it on a desktop and phone; check subject, sender, layout, links, and personalization.
 5. Choose **Send Immediately** or **Schedule for Later** and a date and time. The time is always in your organization's time zone, wherever you are. The **Time Zone** box shows that zone and can't be changed here; change it in [Settings → Organization](/settings/organization). **Scheduled Send Time** shows the time with its zone, such as "9:00 AM PST".
-6. In **Review & Send**, check each section again. Use the edit controls to correct anything before selecting **Send Campaign Now** or **Schedule Campaign**.
+6. In **Review & Send**, check each section again. Use the edit controls to correct anything before selecting **Send Campaign Now** or **Schedule Campaign**. Until you do, the box at the bottom reads **Not sent yet** or **Not scheduled yet**.
 
 <Frame caption="The five steps run across the top (1). In Basic Details: (2) the internal campaign name, (3) Subject Line, (4) the sender's email address.">
   ![The first step of the campaign wizard, with fields for the campaign name, subject line, preheader text, sender name and sender email](/images/email/campaign-wizard-details.png)
@@ -37,12 +37,16 @@ Use a computer, or a tablet in landscape, to design the email. On a phone you ca
 Use **Save Draft** when the campaign is not ready. A saved draft has not been sent.
 
 <Warning>
+  Picking a date and time does not schedule a campaign. It is scheduled only when you choose **Schedule Campaign** on **Review & Send**. Until then it is a draft and will not send, even though your send time is saved with it. If you choose **Back to Campaigns** from **Review & Send**, or from **Schedule** with **Schedule for Later** selected, without finishing, Advocora asks whether to **Stay and finish** or **Leave as a draft**.
+</Warning>
+
+<Warning>
 Sending starts delivery to your audience. Check the audience and exclusions before confirming; messages already delivered cannot be recalled.
 </Warning>
 
 ## Confirm the result
 
-Return to the campaign list and check the status. A scheduled campaign should show **Scheduled**, with its send time under the date; an immediate campaign progresses through **Sending** to **Sent**. Large audiences can take time because delivery is processed in batches.
+Return to the campaign list and check the status. A scheduled campaign should show **Scheduled**, with its send time under the date; an immediate campaign progresses through **Sending** to **Sent**. A draft that has a send time picked but was never scheduled shows **Not scheduled** under its date and will not send. Large audiences can take time because delivery is processed in batches.
 
 **Sent** describes campaign processing, not a guarantee that every recipient received the message. Use [analytics](/email/analytics) to examine deliveries, bounces, opens, and clicks.
 
@@ -61,6 +65,7 @@ Use the campaign list's available actions to edit eligible drafts/scheduled camp
 | Sender/domain error | Use an active verified domain and a From address belonging to it. |
 | Unsubscribe error | Go back to **Design Email**, add an **Unsubscribe** block from the Blocks list and save the design. For pasted code, select **Add unsubscribe links** above the code and save. Do not replace it with a plain-text promise to unsubscribe. |
 | Test fails | Confirm the test addresses, saved message content, sender, and domain. Resolve the failure before scheduling. |
+| A campaign you scheduled didn't send | Check its status in the campaign list. If it reads **Draft** with **Not scheduled** under the date, a send time was picked but **Schedule Campaign** was never chosen. Open it, go to **Review & Send**, and choose **Schedule Campaign** or **Send Campaign Now**. |
 | A scheduled send is late | Check the campaign status and your organization's time zone under **Settings → Organization**; scheduled times always use it. Capture the campaign name and scheduled time, then choose **Support** in your avatar menu. |
 | The Schedule step says it could not load your organization's time zone | Select **Try again**, or choose **Send Immediately**. A send time can't be set until the zone loads. |
 | Sending or failed status persists | Choose **Support** in your avatar menu and include the campaign name, time, and visible error. Check delivery activity before starting a duplicate send. |
