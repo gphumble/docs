@@ -13,7 +13,7 @@ The **Integrations** page connects Advocora to Conservative States. It appears i
 
 ## Conservative States
 
-Choose **Connect** on the Conservative States card and follow the prompts. Once connected, the card shows a **Connected** badge and a **Manage** button. Changing the connection or running a sync requires permission to manage integrations.
+Choose **Connect** on the Conservative States card and follow the prompts. Once connected, the card shows a **Connected** badge and a **Manage** button. Changing the connection or running a sync requires permission to manage integrations. When you create the key in Conservative States, you can also check **Allow signing in from Advocora** to let administrators [open Conservative States from the sidebar](#open-conservative-states-from-the-sidebar).
 
 Advocora checks for new supporters and actions every few minutes while the connection is active. Use the **Sync** controls when you need more:
 
@@ -29,4 +29,44 @@ Advocora checks for new supporters and actions every few minutes while the conne
   ![The Sync card showing when supporters and actions were last synced, above the Sync now, Full re-sync, Refresh issue list, Re-run matching and Pause buttons](/images/settings/integrations-cs-sync.png)
 </Frame>
 
-If the sync controls are unavailable, repair the connection at the top of the page first. See [Advocacy](/advocacy/overview) for working with the imported activity.
+If the sync controls are unavailable, repair the connection first: [replace the API key](#replace-the-api-key). See [Advocacy](/advocacy/overview) for working with the imported activity.
+
+## Replace the API key
+
+Use a new key when the current one has expired, is about to expire, or was rejected, or when you want to add sign-in from Advocora. You don't need to disconnect. The **Connection** card warns you when a key has 14 days or less left.
+
+1. In Conservative States, create a new key for the same organization. Only an owner of your Conservative States organization can create one. Include the `supporters:read`, `actions:read` and `webhooks:manage` scopes.
+2. To let administrators open Conservative States from Advocora, also check **Allow signing in from Advocora**. Leaving it unchecked removes the sidebar link.
+3. In Advocora, open the Conservative States page and find **Replace the API key**.
+4. Paste the key into **New API key** and choose **Replace key**. This authorizes Advocora to keep importing supporter and advocacy data with it.
+
+You see **API key replaced.** Imported data, sync settings and linked staff accounts are kept. If syncing was paused, it starts again.
+
+A key for a different Conservative States organization is refused, and the current key stays in place. To switch organizations, disconnect first. Disconnecting ends everyone's link to their Conservative States account.
+
+## Open Conservative States from the sidebar
+
+Owners, Super Admins and Admins can open your organization's Conservative States dashboard from Advocora, signed in as themselves. **Open Conservative States** appears at the bottom of the sidebar when the connected key has **Allow signing in from Advocora** checked.
+
+Each person needs their own place on your organization's team in Conservative States, and links their account once:
+
+1. Choose **Open Conservative States** at the bottom of the sidebar. It opens in a new tab.
+2. Sign in to Conservative States if asked, and allow the link. Finish within 30 minutes, in the same browser.
+3. Your Conservative States dashboard opens. After this, the sidebar link takes you straight there.
+
+The **Open Conservative States** button at the top of the integration's settings page only opens the Conservative States website. It does not sign you in.
+
+A person's link ends when their Advocora user is deactivated or deleted, or when Conservative States is disconnected.
+
+### If it doesn't open
+
+| Message | What to do |
+| --- | --- |
+| **A new API key is needed** | Ask an administrator to replace the key with one that has **Allow signing in from Advocora** checked |
+| **You need an invitation** | Ask an owner of your organization in Conservative States to invite you, then try again |
+| **The connection needs attention** | Ask an administrator to check the connection on the **Integrations** page |
+| **This request has expired** or **Your account was not linked** | Choose **Try again** to start over |
+| **Too many tries** | Wait a minute, then choose **Try again** |
+| **We could not reach Conservative States** | Choose **Try again** in a moment |
+
+If the problem continues, choose **Support** in your avatar menu and include the message shown. Never send an API key.
